@@ -1,0 +1,1 @@
+export default function App(){return <main><h1>Design Constructor</h1><p>Локальный редактор изображений</p></main>}
