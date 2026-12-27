@@ -1,4 +1,1 @@
-import Dexie,{type Table} from 'dexie';import type {Project} from './model';
-export type Preferences={id:string;active:string;format:'jpeg'|'png';quality:number;directory?:FileSystemDirectoryHandle};
-class Store extends Dexie{projects!:Table<Project,string>;settings!:Table<Preferences,string>;constructor(){super('design-constructor');this.version(1).stores({projects:'id',settings:'id'});}}
-export const db=new Store();
+import Dexie,{type Table} from 'dexie';import type {Project,Settings} from './model';export type Asset={id:string;projectId:string;name:string;blob:Blob};class Store extends Dexie{projects!:Table<Project,string>;settings!:Table<Settings & {id:string},string>;assets!:Table<Asset,string>;directories!:Table<{id:string;handle:FileSystemDirectoryHandle},string>;constructor(){super('design-constructor');this.version(1).stores({projects:'id',settings:'id'});this.version(2).stores({projects:'id',settings:'id',assets:'id,projectId',directories:'id'});}}export const db=new Store();
