@@ -15,7 +15,8 @@
     "konva": "^9.3.22",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "react-konva": "^19.0.0"
+    "react-konva": "^19.0.0",
+    "@fontsource/noto-sans": "5.2.8"
   },
   "devDependencies": {
     "@types/node": "^22.13.5",
